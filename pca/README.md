@@ -60,7 +60,7 @@ The script performs:
 ### Expected Inputs
 - Input SNP dataset
 `snps_afterLD.vcf`
-- Sample subset files in case of performing PCA on subpopulations. These files contain sample IDs.
+- Sample subset files for site-specific PCA analyses. These files must be PLINK `--keep` files containing two columns (`FID IID`), with the sample ID repeated in both columns for this dataset.
 
 ### Output
 - PLINK PCA outputs
@@ -75,8 +75,9 @@ The script performs:
 `all_regions.eigenvectors.csv`
 `mainland_bc.eigenvalues.csv`
 `mainland_bc.eigenvectors.csv`
-`ccbc_sbc.eigenvalues.csv`
+`cbc_sbc.eigenvalues.csv`
 `cbc_sbc.eigenvectors.csv`
+For visualization of this dataset, the `.eigenvectors.csv` files were manually updated after conversion from the PLINK `.eigenvec` files by adding the sampling `Region` and `Location` information for each individual. These metadata columns are used in the R script to assign colors and group individuals in the PCA plots.
 
 ### Usage
 - This script was run using `plink v1.9`. Ensure `plink` is installed and available in your environment.

@@ -6,6 +6,7 @@ This workflow performs ADMIXTURE analysis ancestry estimation from filtered SNP 
 The pipeline includes:
 
 - Conversion of filtered SNP datasets into PLINK format
+- Renaming chromosome identifiers for ADMIXTURE compatibility
 - ADMIXTURE analysis across multiple K values
 - Cross-validation (CV) error evaluation
 - Selection of optimal K value
@@ -49,6 +50,9 @@ The bash workflow performs ADMIXTURE analyses across multiple K values using fil
 The script performs:
 
 - Convert VCF to PLINK BED format
+- Save a copy of the original BIM file
+- Replace chromosome identifiers in the BIM file with sequential integers for ADMIXTURE compatibility
+- Use a completion file `adinput.ready` to ensure PLINK input preparation is finished before other array tasks proceed
 - Run ADMIXTURE for multiple K values
 - Perform cross-validation (CV) analysis
 - Generate log files for each K value
@@ -89,7 +93,7 @@ Filtered SNP dataset after LD pruning
 
 ### Important Notes
 - `kvalue.csv` was created manually using the cross-validation (CV) error values extracted from the ADMIXTURE log files (log*.out).
-- The optimal K value was selected based on the first lowest CV error.
+- The optimal K value was selected based on the lowest CV error.
 - After selecting the preferred K value, the corresponding .Q ancestry proportion file was manually converted into CSV format and sampling site metadata (e.g., Region, Location, SampleID) were added manually before visualization in R.
 
 ### Usage
