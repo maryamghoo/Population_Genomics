@@ -18,4 +18,4 @@ perl /path/to/vcf2bayescan.pl \
     -infile "$VCF" \
     -popFile "$POP_FILE" \
     -colNum 1 \
-    -outfile "$OUTFILE"
+    > "$OUTFILE"

@@ -39,12 +39,12 @@ This script uses `vcf2bayescan.pl` to convert the SNP VCF into the input format 
 `snps_afterLD_unrelated.vcf`
 - Manually prepared sample population file:
 `sample_populations.txt`
-The population file associates each sample with its corresponding population. For example:
+The population file associates each sample with its corresponding population using a numeric population ID. For example:
 ```
-sample_01    Population1
-sample_02    Population1
-sample_03    Population2
-sample_04    Population2
+sample_01    1
+sample_02    1
+sample_03    2
+sample_04    2
 ```
 The sample IDs should correspond to sample IDs in the input VCF. Adjust the population-file format and `-colNum` option as required by `vcf2bayescan.pl`.
 - `vcf2bayescan.pl`
