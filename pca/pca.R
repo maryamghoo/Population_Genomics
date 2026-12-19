@@ -95,6 +95,9 @@ load_pca_data <- function(prefix) {
 
 all_data <- load_pca_data("all_regions")
 
+all_data$vectors$PC01 <- as.numeric(as.character(all_data$vectors$PC01))
+all_data$vectors$PC02 <- as.numeric(as.character(all_data$vectors$PC02))
+
 all_data$vectors <- rotate_pca(all_data$vectors, angle_deg = -180)
 
 # % of variance explained by PC01 and PC02 obtained from the PCA eigenvalues
@@ -167,7 +170,7 @@ pca_bc <- create_pca_plot(
 
 cbc_sbc_data <- load_pca_data("cbc_sbc")
 
-cbc_sbc_data$vectors <- rotate_pca(cbc_sbc_data$vectors, angle_deg = 90)
+cbc_sbc_data$vectors <- rotate_pca(cbc_sbc_data$vectors, angle_deg = -90)
 
 # % of variance explained by PC01 and PC02 obtained from the PCA eigenvalues
 pc_variance_cbc_sbc <- c(PC01 = 5.0, PC02 = 3.6)
