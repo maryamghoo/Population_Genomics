@@ -18,7 +18,7 @@ INPUT="/path/to/callable_multiinter.bed"
 COMMON="/path/to/callable_common.bed"
 MERGED="/path/to/callable_common.merged.bed"
 
-THRESHOLD=218
+THRESHOLD=155
 
 ##########
 

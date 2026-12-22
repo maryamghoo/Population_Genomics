@@ -15,6 +15,7 @@ set -euo pipefail
 
 VCF="/path/to/input_snps.vcf.gz"
 BED="/path/to/callable_common.merged.bed"
+SAMPLES="/path/to/final_samples_beforeIBD_nonadmixed.txt"
 
 OUT="/path/to/snps_callable.vcf.gz"
 
@@ -22,7 +23,7 @@ OUT="/path/to/snps_callable.vcf.gz"
 
 echo "Filtering SNPs to callable genome..."
 
-bcftools view -R $BED $VCF -Oz -o $OUT
+bcftools view -S "$SAMPLES" -T "$BED" "$VCF" -Oz -o "$OUT"
 
 echo "Indexing VCF..."
 
