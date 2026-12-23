@@ -5,10 +5,11 @@ This workflow performs Gene Ontology (GO) enrichment analysis of genes associate
 
 The pipeline includes:
 
-- Extraction of candidate genes from ANNOVAR results
+- Extraction of primary candidate genes and all outlier-associated genes from ANNOVAR results
 - Extraction of background genes from the genome annotation
 - Generation of gene-to-GO mappings
 - Verification of candidate genes against the background gene set
+- Identification of candidate genes with and without GO annotations
 - GO Biological Process enrichment analysis using `topGO`
 - Fisher's exact test with the `weight01` algorithm
 - Benjamini-Hochberg FDR correction
@@ -16,8 +17,8 @@ The pipeline includes:
 - GO enrichment visualization
 
 See:  
-`prepare_GO.sh`  
-`GO_enrichment.R`
+`prepare_go_enrichment.sh`  
+`go_enrichment.R`
 
 ### Directory Structure
 ```
@@ -28,9 +29,14 @@ go_enrichment/
 │
 ├── bash_results/
 │   ├── candidate_genes.txt
+│   ├── all_outlier_associated_genes.txt
 │   ├── all_genes.txt
 │   ├── gene2go_map.txt
-│   └── candidate_genes_missing_from_background.txt
+│   ├── candidate_genes_missing_from_background.txt
+│   ├── genes_with_GO.txt
+│   ├── candidate_genes_with_GO.txt
+│   ├── candidate_genes_without_GO.txt
+│   └── candidate_gene2go.txt
 │
 ├── r_results/
 │   ├── GO_enrichment_all_results.csv
@@ -40,8 +46,8 @@ go_enrichment/
 │   ├── GO_enrichment.pdf
 │   └── GO_enrichment.svg
 │
-├── prepare_GO.sh
-├── GO_enrichment.R
+├── prepare_go_enrichment.sh
+├── go_enrichment.R
 └── README.md
 ```
 
@@ -52,12 +58,16 @@ The Bash workflow prepares the candidate gene list, background gene list, and ge
 
 The script performs:
 
-- Extract candidate genes from ANNOVAR results
-- Split SNP annotations associated with multiple genes into individual gene IDs
+- Extract primary candidate genes from ANNOVAR results using the host gene for intronic SNPs and the nearest gene for intergenic SNPs
+- Extract all genes associated with outlier SNPs
+- Split SNP annotations associated with multiple genes into individual gene IDs when extracting all outlier-associated genes
 - Remove missing gene annotations
 - Extract all genes from the GFF3 annotation as the background gene set
 - Extract gene-to-GO associations from the GFF3 annotation
 - Identify candidate genes missing from the background gene set
+- Identify genes having GO annotations
+- Identify candidate genes with and without GO annotations
+- Extract gene-to-GO associations for candidate genes
 - Report basic gene and GO mapping counts
 
 ### Expected Input
@@ -67,7 +77,8 @@ The script performs:
 `/path/to/genome_annotation.gff3`
 
 ### Output
-`candidate_genes.txt` contains the unique genes associated with FDR-significant outlier SNPs.
+`candidate_genes.txt` contains the unique primary candidate genes associated with FDR-significant outlier SNPs (the host gene for intronic SNPs and the nearest gene for intergenic SNPs).  
+`all_outlier_associated_genes.txt` contains all unique genes reported by ANNOVAR for the outlier SNPs, including both flanking genes for intergenic SNPs.
 `all_genes.txt` contains the background gene set extracted from GFF3 rows with feature type `gene`. 
 `candidate_genes_missing_from_background.txt` contains candidate genes that could not be found in the background gene set. Ideally, this file should be empty.
 `gene2go_map.txt` contains unique gene-to-GO associations in the format: 
@@ -76,10 +87,14 @@ g42    GO:0006357
 g42    GO:0007155
 g535   GO:0006915
 ```
+`genes_with_GO.txt` contains genes having GO annotations.  
+`candidate_genes_with_GO.txt` contains primary candidate genes with GO annotations.  
+`candidate_genes_without_GO.txt` contains primary candidate genes without GO annotations.  
+`candidate_gene2go.txt` contains gene-to-GO associations for primary candidate genes.
 saved in: `bash_results/`.
 
 
-The script uses the `Gene.refGene` column to identify genes associated with the candidate SNPs.
+The script uses the `Func.refGene`, `Gene.refGene`, and `GeneDetail.refGene` columns (columns 6, 7, and 8, respectively) to identify primary candidate genes. For intronic SNPs, the host gene is retained. For intergenic SNPs, the nearest gene is selected based on the distances reported by ANNOVAR (`dist=`). Only intronic and intergenic SNPs are used to generate the primary candidate gene list.
 
 Entries containing multiple genes, for example:
 ```
@@ -87,7 +102,7 @@ g42;g43
 g534;NONE
 NONE;g535
 ```
-are split into individual gene IDs. Missing annotations (`NONE`, `.`, and empty values) are removed.
+are split into individual gene IDs when extracting all outlier-associated genes. Missing annotations (`NONE`, `.`, and empty values) are removed.
 
 The GFF3 file is used to generate both the background gene set and gene-to-GO mapping.
 
@@ -106,7 +121,7 @@ GO:0007155
 
 ### Usage
 - Adjust SLURM job settings (partition, CPUs, memory, runtime, output paths, etc.) based on your cluster configuration and dataset size.
-- Update the following in `prepare_GO.sh` as needed:
+- Update the following in `prepare_go_enrichment.sh` as needed:
 ```
 /prepare_GO/logs/prepare_GO.out
 /prepare_GO/logs/prepare_GO.err
@@ -114,17 +129,18 @@ GO:0007155
 DATA_DIR="bash_data"
 OUTDIR="bash_results"
 
+ANNOTATION="${DATA_DIR}/fdr_outliers_annotated.fsj_multianno.txt"
 GFF3="/path/to/genome_annotation.gff3"
 ```
 - The current gene-ID extraction assumes IDs follow the `g<number>` format. Modify the extraction pattern if a different gene-ID format is used.
 - Submit the job:
-`sbatch prepare_GO.sh`
+`sbatch prepare_go_enrichment.sh`
 
 
 ## 2. R GO Enrichment Analysis and Visualization
 
 ### Purpose
-The R workflow performs GO Biological Process enrichment analysis using the candidate genes, background genes, and gene-to-GO mapping generated by the Bash workflow.
+The R workflow performs GO Biological Process enrichment analysis using the primary candidate genes, background genes, and gene-to-GO mapping generated by the Bash workflow.
 
 The script performs:
 
@@ -151,7 +167,7 @@ The script requires:
 
 ### Expected Input
 can be found in `bash_results/` folder:
-- Candidate gene list:  
+- Primary candidate gene list:  
 `candidate_genes.txt`
 - Background gene list:  
 `all_genes.txt`
@@ -170,13 +186,13 @@ The enrichment plot displays GO terms with raw p-value < 0.05 and distinguishes 
 SVG format is useful for opening figures in vector graphic editors such as Inkscape, allowing manual adjustment and editing of individual image elements without loss of quality.
 
 ### Usage
-- Run `prepare_GO.sh` before running the R workflow.
+- Run `prepare_go_enrichment.sh` before running the R workflow.
 - Ensure the required R packages are installed.
 - The current analysis uses the Gene Ontology `Biological Process` (`BP`) ontology.
 - The minimum GO-term size is currently set to 3 genes.
 - The enrichment test uses the `weight01` algorithm with Fisher's exact test.
 - FDR correction is performed across all GO terms returned by the enrichment analysis before filtering for significance.
-- Update the following in `GO_enrichment.R` if needed:
+- Update the following in `go_enrichment.R` if needed:
 ```
 data_dir <- "bash_results"
 output_dir <- "r_results"

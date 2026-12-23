@@ -17,7 +17,6 @@ mkdir -p "$OUTDIR"
 # Run BayeScan
 /path/to/bayescan_2.1 "$INDIR/bayescan_input.txt" \
     -od "$OUTDIR" \
-    -snp \
     -pr_odds 10000 \
     -threads "$SLURM_CPUS_PER_TASK" \
     -n 5000 \

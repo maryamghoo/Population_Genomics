@@ -41,7 +41,7 @@ df_chr <- df %>%
 # number of SNPs per chromosome
 snp_counts <- df_chr %>%
   count(Chr_Num, name = "Num_SNPs") %>%
-  arrange(as.numeric(gsub("[^0-9]", "", Chr_Num)))
+  arrange(as.numeric(Chr_Num))
 
 snp_counts
 
@@ -215,4 +215,73 @@ pdf(
 
 par(mar = c(5.1, 7.5, 4.1, 2.1))
 plot_manhattan()
+dev.off()
+
+##### Manhattan plot using q-values #####
+
+# prepare dataframe for qqman
+# q-values are used instead of FST
+manhattan_q_df <- data.frame(
+  CHR = as.numeric(df_chr$Chr_Num),
+  BP = df_chr$POS,
+  P = df_chr$qval,
+  SNP = df_chr$ID
+)
+
+# avoid problems if any q-value is exactly 0
+manhattan_q_df$P <- pmax(
+  manhattan_q_df$P,
+  .Machine$double.xmin
+)
+
+# function for q-value Manhattan plot
+plot_manhattan_q <- function() {
+  
+  manhattan(
+    manhattan_q_df,
+    highlight = fdr05_chr_outliers$ID,
+    highlight.col = "green",
+    chr = "CHR",
+    bp = "BP",
+    p = "P",
+    logp = TRUE,
+    
+    # q = 0.05 threshold
+    genomewideline = -log10(0.05),
+    suggestiveline = FALSE,
+    
+    col = c("blue4", "orange3"),
+    ylab = expression(-log[10](italic(q))),
+    xlab = "Chromosome",
+    cex.axis = 1.5,
+    cex.lab = 1.8
+  )
+}
+
+
+##### save q-value Manhattan plot #####
+
+# PNG
+png(
+  file.path(output_dir, "bayescan_manhattan_qvalue.png"),
+  width = 14,
+  height = 7,
+  units = "in",
+  res = 300
+)
+
+par(mar = c(5.1, 7.5, 4.1, 2.1))
+plot_manhattan_q()
+dev.off()
+
+
+# PDF
+pdf(
+  file.path(output_dir, "bayescan_manhattan_qvalue.pdf"),
+  width = 12,
+  height = 6
+)
+
+par(mar = c(5.1, 7.5, 4.1, 2.1))
+plot_manhattan_q()
 dev.off()

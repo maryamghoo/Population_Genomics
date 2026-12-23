@@ -9,7 +9,7 @@
 #SBATCH --mem=8G
 
 # Paths
-VCF="/path/to/snps_afterLD_unrelated.vcf"
+VCF="/path/to/snps_afterLD_unrelated_nonadmixed.vcf"
 BAYESCAN_DIR="/path/to/bayescan/bayescan_output"
 
 OUTPUT="/path/to/final_bayescan_fst.txt"

@@ -1,0 +1,11 @@
+"snp","candidate_label","max_alt_freq"
+"CM083937.1:118426852","g1253 (HP)<br>N6amt1",0.806818
+"CM083937.1:66308188","rnaseh2b<br>g604 (HP)",0.933333
+"CM083938.1:31034549","TMEM117 <span style='font-size:16pt'>■</span><br>(intronic)",0.966667
+"CM083938.1:35872940","Dyrk2 <span style='font-size:17pt'>○</span> <span style='font-size:14pt'>●</span> <span style='font-size:16pt'>■</span><br>CAND1",0.933333
+"CM083941.1:55743045","CHRNA9 <span style='font-size:18pt; font-weight:bold'>*</span> <span style='font-size:17pt'>○</span><br>Rbm47 <span style='font-size:17pt'>◆</span>",1
+"CM083943.1:2614883","FTH <span style='font-size:17pt'>◆</span> <span style='font-size:14pt'>●</span><br>Mas1 <span style='font-size:17pt'>◆</span>",0.75
+"CM083944.1:25727226","SORCS3 <span style='font-size:17pt'>○</span><br>g14614 (HP)",0.722222
+"CM083945.1:38352095","Rnd3 <span style='font-size:18pt; font-weight:bold'>*</span> <span style='font-size:17pt'>○</span><br>g15321 (HP)",1
+"CM083948.1:6389527","g1431 (HP)<br>AGBL1",0.9
+"CM083951.1:1249219","RNF14 <span style='font-size:18pt; font-weight:bold'>*</span> <span style='font-size:16pt'>■</span><br>(intronic)",1

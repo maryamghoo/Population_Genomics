@@ -1,14 +1,14 @@
 #!/bin/bash -l
-#SBATCH -J nonsyn_freq
-#SBATCH -o /nonsyn_freq/logs/nonsyn_freq.out
-#SBATCH -e /nonsyn_freq/logs/nonsyn_freq.err
+#SBATCH -J outlier_freq
+#SBATCH -o /outlier_freq/logs/freq.out
+#SBATCH -e /outlier_freq/logs/freq.err
 #SBATCH -p normal
 #SBATCH --cpus-per-task=1
 #SBATCH -t 24:00:00
 
 set -euo pipefail
 
-##### Nonsynonymous SNP allele-frequency analysis
+##### BayeScan outlier SNP allele-frequency analysis
 
 # Define directories
 DATA_DIR="bash_data"
@@ -33,29 +33,29 @@ POPULATIONS=(
   "merritt"
 )
 
-# 1. Identify nonsynonymous SNPs from ANNOVAR results
+# 1. Identify all BayeScan outlier SNPs from ANNOVAR results
 awk -F'\t' \
-  'BEGIN{OFS="\t"} NR > 1 && $9 == "nonsynonymous SNV" {print $1,$2,$3}' \
+  'BEGIN{OFS="\t"} NR > 1 {print $1,$2,$3}' \
   "${ANNOTATION}" \
-  > "${OUTDIR}/nonsynonymous_snps.txt"
+  > "${OUTDIR}/outlier_snps.txt"
 
-# 2. Extract nonsynonymous SNPs from the VCF
+# 2. Extract outlier SNPs from the VCF
 bcftools view \
-  -R "${OUTDIR}/nonsynonymous_snps.txt" \
+  -R "${OUTDIR}/outlier_snps.txt" \
   "${VCF}" \
   -Oz \
-  -o "${OUTDIR}/nonsynonymous_snps.vcf.gz"
+  -o "${OUTDIR}/outlier_snps.vcf.gz"
 
 bcftools index \
   -f \
-  "${OUTDIR}/nonsynonymous_snps.vcf.gz"
+  "${OUTDIR}/outlier_snps.vcf.gz"
 
 # 3. Calculate allele frequencies for each genetic cluster
 for POP in "${POPULATIONS[@]}"
 do
 
   vcftools \
-    --gzvcf "${OUTDIR}/nonsynonymous_snps.vcf.gz" \
+    --gzvcf "${OUTDIR}/outlier_snps.vcf.gz" \
     --keep "${SAMPLE_DIR}/${POP}.txt" \
     --freq \
     --out "${OUTDIR}/frequencies/${POP}_freq"
@@ -77,3 +77,14 @@ do
     >> "${COMBINED}"
 
 done
+
+# 5. Check results
+
+echo "Number of outlier SNPs requested:"
+wc -l "${OUTDIR}/outlier_snps.txt"
+
+echo "Number of SNPs extracted from VCF:"
+bcftools view -H "${OUTDIR}/outlier_snps.vcf.gz" | wc -l
+
+echo "Combined frequency file:"
+wc -l "${COMBINED}"
