@@ -1,7 +1,7 @@
 cluster	label
 Merritt Island	a
 SL	b
-CBC	a
+CBC	ac
 SBC	a
-Archbold	a
+Archbold	c
 Ocala	a

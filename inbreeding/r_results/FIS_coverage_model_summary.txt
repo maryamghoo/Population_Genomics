@@ -1,0 +1,29 @@
+
+Call:
+lm(formula = F ~ coverage_c * cluster, data = f_cov)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.58207 -0.01998  0.00043  0.02077  0.19678 
+
+Coefficients:
+                            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                 0.032246   0.008182   3.941 0.000121 ***
+coverage_c                 -0.003150   0.002130  -1.479 0.141149    
+clusterSL                  -0.180193   0.020797  -8.664 4.73e-15 ***
+clusterCBC                 -0.037854   0.015428  -2.454 0.015216 *  
+clusterSBC                 -0.022430   0.018798  -1.193 0.234549    
+clusterArchbold            -0.034655   0.022496  -1.540 0.125421    
+clusterOcala               -0.053480   0.016277  -3.286 0.001250 ** 
+coverage_c:clusterSL       -0.001778   0.007980  -0.223 0.823963    
+coverage_c:clusterCBC      -0.007395   0.005060  -1.462 0.145800    
+coverage_c:clusterSBC      -0.008268   0.005379  -1.537 0.126242    
+coverage_c:clusterArchbold  0.002377   0.002695   0.882 0.379094    
+coverage_c:clusterOcala    -0.018030   0.005441  -3.314 0.001137 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.06117 on 160 degrees of freedom
+Multiple R-squared:  0.4284,	Adjusted R-squared:  0.3891 
+F-statistic:  10.9 on 11 and 160 DF,  p-value: 7.145e-15
+

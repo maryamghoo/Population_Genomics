@@ -2,5 +2,5 @@
 	Kruskal-Wallis rank sum test
 
 data:  F by cluster
-Kruskal-Wallis chi-squared = 39.096, df = 5, p-value = 2.272e-07
+Kruskal-Wallis chi-squared = 52.053, df = 5, p-value = 5.262e-10
 

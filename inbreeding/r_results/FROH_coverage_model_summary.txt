@@ -1,0 +1,29 @@
+
+Call:
+lm(formula = FROH ~ coverage_c * cluster, data = froh_cov)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-0.031853 -0.006153 -0.002271  0.000827  0.116819 
+
+Coefficients:
+                             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                 0.0167157  0.0021910   7.629 1.99e-12 ***
+coverage_c                  0.0031945  0.0005703   5.601 9.07e-08 ***
+clusterSL                   0.0010089  0.0055689   0.181  0.85646    
+clusterCBC                  0.0098164  0.0041312   2.376  0.01868 *  
+clusterSBC                  0.0108519  0.0050337   2.156  0.03259 *  
+clusterArchbold            -0.0054152  0.0060239  -0.899  0.37003    
+clusterOcala               -0.0135972  0.0043584  -3.120  0.00215 ** 
+coverage_c:clusterSL        0.0029410  0.0021368   1.376  0.17064    
+coverage_c:clusterCBC       0.0035018  0.0013548   2.585  0.01064 *  
+coverage_c:clusterSBC       0.0034652  0.0014403   2.406  0.01727 *  
+coverage_c:clusterArchbold -0.0014246  0.0007216  -1.974  0.05006 .  
+coverage_c:clusterOcala    -0.0026357  0.0014568  -1.809  0.07230 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.01638 on 160 degrees of freedom
+Multiple R-squared:  0.4557,	Adjusted R-squared:  0.4183 
+F-statistic: 12.18 on 11 and 160 DF,  p-value: < 2.2e-16
+

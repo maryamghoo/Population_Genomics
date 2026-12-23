@@ -2,5 +2,5 @@
 	Kruskal-Wallis rank sum test
 
 data:  FROH by cluster
-Kruskal-Wallis chi-squared = 26.546, df = 5, p-value = 6.991e-05
+Kruskal-Wallis chi-squared = 27.475, df = 5, p-value = 4.609e-05
 

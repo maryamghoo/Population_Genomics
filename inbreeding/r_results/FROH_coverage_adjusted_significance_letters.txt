@@ -1,0 +1,7 @@
+cluster	label
+Merritt Island	a
+SL	ab
+CBC	a
+SBC	a
+Archbold	ab
+Ocala	b

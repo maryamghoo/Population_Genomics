@@ -1,0 +1,2 @@
+   estimate    p.value statistic   n gp   Method
+1 0.1604041 0.03610346  2.112608 172  1 spearman

@@ -1,0 +1,10 @@
+
+	Spearman's rank correlation rho
+
+data:  f_cov$F and f_cov$coverage
+S = 1317255, p-value = 3.521e-15
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.5532823 
+
