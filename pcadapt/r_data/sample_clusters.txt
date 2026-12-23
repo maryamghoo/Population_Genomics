@@ -1,0 +1,132 @@
+sample	cluster
+ALD01	Archbold
+ALD02	Archbold
+ALD04	Archbold
+ALD05	Archbold
+ALD06	Archbold
+ALD09	Archbold
+ALD11	Archbold
+ALD12	Archbold
+ALD13	Archbold
+ALD14	Archbold
+ALD15	Archbold
+ALD18	Archbold
+ALD19	Archbold
+ALD20	Archbold
+ALD23	Archbold
+CCK30	CBC
+CCK32	CBC
+CCK33	CBC
+CCK37	CBC
+CCK400	CBC
+CCK408	CBC
+CCK412	CBC
+CCK413	CBC
+CCK423	CBC
+CCK424	CBC
+CCK427	CBC
+CCK429	CBC
+CCK430	CBC
+CCK44	CBC
+CCK46	CBC
+CCK483	CBC
+CCK55	CBC
+CNS214	Merritt Island
+CNS215	Merritt Island
+CNS216	Merritt Island
+CNS218	Merritt Island
+EF246	SL
+EF247	SL
+FOX63	SL
+HCK131	Merritt Island
+HCK132	Merritt Island
+HCK133	Merritt Island
+HCK141	Merritt Island
+HCK142	Merritt Island
+HCK221	Merritt Island
+HCK438	Merritt Island
+HCK445	Merritt Island
+HCK448	Merritt Island
+HCK99	Merritt Island
+HCKW123	Merritt Island
+HCKW442	Merritt Island
+MALB143	SBC
+MALB382	SBC
+MALB398	SBC
+MALB452	SBC
+MALB455	SBC
+MALB494	SBC
+MALB497	SBC
+MALB498	SBC
+MALB499	SBC
+MALB82	SBC
+MALB83	SBC
+MICO239	SBC
+MICO241	SBC
+MICO243	SBC
+OC07	Ocala
+OC11	Ocala
+OC14	Ocala
+OC20	Ocala
+OC22	Ocala
+OC26	Ocala
+OC28	Ocala
+OC32	Ocala
+OC33	Ocala
+OC34	Ocala
+OC35	Ocala
+OC36	Ocala
+OC37	Ocala
+OC38	Ocala
+OC40	Ocala
+OC41	Ocala
+OC42	Ocala
+OC43	Ocala
+OC44	Ocala
+RR111	Merritt Island
+RR112	Merritt Island
+RR205	Merritt Island
+RR207	Merritt Island
+RR95	Merritt Island
+RR96	Merritt Island
+SHIL108	Merritt Island
+SHIL147	Merritt Island
+SHIL148	Merritt Island
+SHIL159	Merritt Island
+SHIL166	Merritt Island
+SHIL472	Merritt Island
+SHIL474	Merritt Island
+SHIL475	Merritt Island
+SHIL476	Merritt Island
+SHIL477	Merritt Island
+SHIL478	Merritt Island
+SLCA87	SL
+SRTZ125	Merritt Island
+SRTZ126	Merritt Island
+SRTZ127	Merritt Island
+SRTZ200	Merritt Island
+SRTZ202	Merritt Island
+SRTZ204	Merritt Island
+TEL229	Merritt Island
+TEL230	Merritt Island
+TEL231	Merritt Island
+TEL232	Merritt Island
+TEL234	Merritt Island
+TEL449	Merritt Island
+VALK386	SBC
+VALK387	SBC
+VALK390	SBC
+VALK392	SBC
+VALK394	SBC
+VALK502	SBC
+VRA08	CBC
+VRA09	CBC
+VRA11	CBC
+VRA172	CBC
+VRA174	CBC
+VRA17	CBC
+VRA212	CBC
+VRA21	CBC
+VRA23	CBC
+VRA24	CBC
+VRA25	CBC
