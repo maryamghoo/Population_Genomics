@@ -2,5 +2,5 @@
 	Kruskal-Wallis rank sum test
 
 data:  PI by cluster
-Kruskal-Wallis chi-squared = 2306.5, df = 5, p-value < 2.2e-16
+Kruskal-Wallis chi-squared = 3039.1, df = 5, p-value < 2.2e-16
 

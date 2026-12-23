@@ -2,6 +2,6 @@ cluster	label
 Merritt Island	a
 SL	b
 CBC	c
-SBC	ac
+SBC	c
 Archbold	d
-Ocala	d
+Ocala	b
