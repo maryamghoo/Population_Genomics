@@ -1,0 +1,22 @@
+
+Call: rda(formula = geno ~ fire_frequency_last_27_years +
+infection_incidence + Condition(PC01 + PC02 + PC03 + PC04 + PC05 + Latitude
++ Longitude), data = env, scale = FALSE)
+
+                Inertia Proportion Rank
+Total         4.334e+05  1.000e+00     
+Conditional   6.998e+04  1.615e-01    7
+Constrained   7.078e+03  1.633e-02    2
+Unconstrained 3.564e+05  8.222e-01  111
+
+Inertia is variance
+
+Eigenvalues for constrained axes:
+RDA1 RDA2 
+3910 3168 
+
+Eigenvalues for unconstrained axes:
+ PC1  PC2  PC3  PC4  PC5  PC6  PC7  PC8 
+7362 6366 5877 5741 5697 5364 5121 4885 
+(Showing 8 of 111 unconstrained eigenvalues)
+
